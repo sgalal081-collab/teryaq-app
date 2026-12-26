@@ -3,502 +3,183 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مجموعة ترياق الثقافية والأدبية</title>
+  <title>ترياق | TERYAQ</title>
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0A1D37" />
-  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --navy: #0A1D37;
-      --navy-light: #132c52;
-      --gold: #D4AF37;
-      --gold-soft: #f5e6b3;
       --cream: #F8F4EC;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --white: #ffffff;
+      --gold: #C69C2B;
+      --card: #FFFFFF;
+      --text: #1B2430;
+      --muted: #5B6675;
+      --border: #E3DDD0;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
-    body { background: var(--cream); color: var(--text); padding-bottom: 70px; }
-
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
     header {
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
-      color: var(--white);
+      background: var(--navy);
+      color: #fff;
       padding: 20px 16px;
       text-align: center;
-      border-bottom: 4px solid var(--gold);
     }
-    header h1 { font-size: 1.6rem; color: var(--gold); margin-bottom: 4px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
-
-    .container { max-width: 720px; margin: 16px auto; padding: 0 12px; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; color: #DCE4F0; font-size: 14px; }
+    main { max-width: 820px; margin: 18px auto; padding: 0 14px; }
     .card {
-      background: var(--white);
-      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(10, 29, 55, 0.08);
-      border-right: 4px solid var(--gold);
     }
-    .card h2 { color: var(--navy); font-size: 1.15rem; margin-bottom: 8px; }
-    .card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 6px; }
-    .card p, .card li { font-size: 0.92rem; line-height: 1.6; color: var(--text); }
-    .card ul { padding-right: 18px; margin-top: 6px; }
-
     .badge {
       display: inline-block;
-      background: var(--gold-soft);
-      color: var(--navy);
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: 20px;
+      background: #F4E8C1;
+      color: #6E5209;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
       margin-bottom: 8px;
     }
-
-    .stars { display: flex; gap: 4px; margin: 10px 0 6px; direction: ltr; justify-content: flex-end; }
-    .star {
-      font-size: 1.5rem;
-      color: #d1d5db;
-      cursor: pointer;
-      transition: color 0.15s;
-    }
-    .star.selected { color: var(--gold); }
-    .rate-msg { font-size: 0.82rem; color: var(--navy); font-weight: bold; min-height: 18px; }
-
     .btn {
       display: inline-block;
-      background: var(--navy);
-      color: var(--gold);
+      background: var(--gold);
+      color: #fff;
       text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      margin-top: 10px;
-      border: 1px solid var(--gold);
-      cursor: pointer;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 4px 4px 0 0;
+      font-size: 14px;
     }
-    .btn-gold { background: var(--gold); color: var(--navy); border: none; }
-
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .archive-list { display: grid; gap: 8px; margin-top: 10px; }
+    .archive-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FCFBF8;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
       background: var(--navy);
-      border-top: 2px solid var(--gold);
       display: flex;
       justify-content: space-around;
       padding: 8px 4px;
-      z-index: 100;
+      z-index: 50;
     }
     nav.bottom-nav button {
       background: none;
-      border: none;
-      color: #cbd5e1;
-      font-size: 0.72rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
+      border: 0;
+      color: #DCE4F0;
+      font-size: 12px;
       cursor: pointer;
-      padding: 4px;
+      padding: 6px 8px;
     }
-    nav.bottom-nav button.active { color: var(--gold); font-weight: bold; }
-    nav.bottom-nav span.icon { font-size: 1.15rem; }
+    nav.bottom-nav button.active { color: #F4D36B; font-weight: 700; }
   </style>
 </head>
 <body>
-
   <header>
-    <h1>تِرياق | TERYAQ</h1>
+    <h1>ترياق | TERYAQ</h1>
     <p>مجموعة ترياق الثقافية والأدبية — مساحة للإبداع والكلمة الراقية</p>
   </header>
 
-  <main class="container">
-
-    <!-- 1. المجلة وتقييم القراء -->
-    <section id="magazine" class="tab-content active">
+  <main>
+    <section id="tab-magazine" class="tab-panel active">
       <div class="card">
         <span class="badge">الإصدار الأسبوعي • مساء الجمعة</span>
-        <h2>مجلة ترياق الأسبوعية</h2>
-        <p>تصفّح مقالات هذا الأسبوع وقيّم المقال الذي أعجبك من 5 نجوم:</p>
+        <h2 style="margin:0 0 6px;">مجلة ترياق الأسبوعية</h2>
+        <p style="margin:0;color:var(--muted);">مقالات العدد الأول (54–58) والأرشيف الكامل للمجموعة.</p>
       </div>
 
-      <div class="card">
-        <span class="badge">مقال أسبوعي</span>
-        <h3>عنوان المقال الأول (مثال)</h3>
-        <p style="color: var(--muted); font-size: 0.85rem;">بقلم: اسم الكاتب</p>
-        <p>هنا تظهر نبذة قصيرة من المقال أو رابط القراءة الكاملة للمقال المنشور في العدد الأسبوعي.</p>
-        <div class="stars" data-article="article-1">
-          <span class="star" data-value="5">★</span>
-          <span class="star" data-value="4">★</span>
-          <span class="star" data-value="3">★</span>
-          <span class="star" data-value="2">★</span>
-          <span class="star" data-value="1">★</span>
+      <section id="teryaq-dynamic-hub">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">مقالات العدد الأول</h3>
+          <div id="teryaq-featured-box"></div>
         </div>
-        <div class="rate-msg" id="msg-article-1"></div>
-        <a class="btn btn-gold" href="https://forms.google.com" target="_blank">إرسال التقييم الرسمي ورأيك</a>
-      </div>
 
-      <div class="card">
-        <span class="badge">الإصدار الشهري</span>
-        <h3>مجلة ترياق الشهرية</h3>
-        <p>حصاد أفضل المقالات المختارة خلال الشهر، وملف خاص بأبرز الأقلام المشاركة.</p>
-        <a class="btn" href="#">قراءة العدد الشهري</a>
-      </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;">أرشيف المنشورات</h3>
+          <div id="teryaq-archive-box" class="archive-list"></div>
+        </div>
 
+        <div class="card">
+          <h3 style="margin:0 0 8px;">المجتمع والنماذج</h3>
+          <div class="actions-row">
+            <a id="teryaq-group-link" class="btn" href="REPLACE_WITH_GROUP_URL" target="_blank" rel="noopener">مجموعة فيسبوك</a>
+            <a id="teryaq-rating-link" class="btn" href="REPLACE_WITH_RATING_FORM_URL" target="_blank" rel="noopener">نموذج التقييم</a>
+            <a id="teryaq-submit-link" class="btn" href="REPLACE_WITH_SUBMIT_FORM_URL" target="_blank" rel="noopener">إرسال مقال</a>
+            <a id="teryaq-expo-link" class="btn" href="REPLACE_WITH_EXPO_FORM_URL" target="_blank" rel="noopener">معرض 2027</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="tab-rating" class="tab-panel">
       <div class="card">
-        <span class="badge">الإصدار السنوي</span>
-        <h3>الكتاب السنوي لترياق</h3>
-        <p>توثيق أعمال الفائزين في مسابقات ترياق وقائمة أفضل 20 كاتبًا لعام 2026.</p>
-        <a class="btn" href="#">تصفح الإصدار السنوي</a>
+        <h2>التقييم</h2>
+        <p>استخدم زر نموذج التقييم لإرسال تقييمك الرسمي.</p>
       </div>
     </section>
 
-    <!-- 2. تقييم الكُتّاب والتكريم -->
-    <section id="ratings" class="tab-content">
+    <section id="tab-submit" class="tab-panel">
       <div class="card">
-        <span class="badge">معايير التقييم</span>
-        <h2>كيف نقيّم الكُتّاب في ترياق؟</h2>
-        <ul>
-          <li><strong>جودة الفكرة والعمق الأدبي:</strong> 30 درجة.</li>
-          <li><strong>سلامة اللغة والأسلوب والتنسيق:</strong> 25 درجة.</li>
-          <li><strong>الالتزام بشروط النشر والصورة المعبّرة:</strong> 20 درجة.</li>
-          <li><strong>الانتظام وتفاعل القرّاء:</strong> 25 درجة.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="badge">تكريم 2026</span>
-        <h3>قائمة أفضل 20 كاتبًا والفائزون</h3>
-        <p>يتم تحديث القائمة وتقييمات القرّاء شهريًا ومع كل مسابقة أدبية جديدة.</p>
+        <h2>أرسل مقالك</h2>
+        <p>استخدم زر إرسال مقال لمشاركة نصك مع هيئة التحرير.</p>
       </div>
     </section>
 
-    <!-- 3. أرسل مقالك -->
-    <section id="submit" class="tab-content">
+    <section id="tab-expo" class="tab-panel">
       <div class="card">
-        <span class="badge">نظام النشر المعتمد</span>
-        <h2>أرسل مقالك لمجلة ترياق</h2>
-        <ul>
-          <li><strong>المقالات الأسبوعية:</strong> الاستقبال يوم الخميس فقط حتى 12 منتصف الليل، والنشر مساء الجمعة (مقال واحد لكل كاتب).</li>
-          <li><strong>النشر الحر:</strong> متاح طوال أيام الأسبوع وفق شروط المجموعة.</li>
-          <li><strong>شروط أساسية:</strong> صورة معبّرة، نص منسّق وواضح، ويُمنع نشر الموضوعات السياسية أو الخلافات الدينية.</li>
-        </ul>
-        <a class="btn btn-gold" href="https://forms.google.com" target="_blank">تقديم مقال جديد</a>
+        <h2>معرض 2027</h2>
+        <p>تفاصيل المشاركة والبطاقات التعريفية لكتاب ترياق.</p>
       </div>
     </section>
 
-    <!-- 4. معرض القاهرة الدولي للكتاب 2027 -->
-    <section id="fair" class="tab-content">
+    <section id="tab-about" class="tab-panel">
       <div class="card">
-        <span class="badge">معرض القاهرة الدولي للكتاب 2027</span>
-        <h2>دليل أعمال كُتّاب ترياق</h2>
-        <p>متاح لأعضاء ترياق فقط لنشر نبذة عن كل عمل ومكان الكتاب في المعرض (القاعة والجناح).</p>
-        <ul>
-          <li>شرط إرسال 20 دعوة لصفحة ترياق.</li>
-          <li>إرسال نبذة عن العمل ومكان الكتاب بالمعرض.</li>
-        </ul>
-        <a class="btn btn-gold" href="https://forms.google.com" target="_blank">تسجيل عملك في دليل 2027</a>
+        <h2>عن ترياق</h2>
+        <p>مبادرة ثقافية وأدبية لنشر المقالات والقصة والخواطر الواقعية.</p>
       </div>
     </section>
-
-    <!-- 5. عن ترياق -->
-    <section id="about" class="tab-content">
-      <div class="card">
-        <span class="badge">عن المجموعة</span>
-        <h2>إدارة مجموعة ترياق الثقافية والأدبية</h2>
-        <p><strong>رئيس مجلس الإدارة والمؤسس:</strong> الأستاذ سيد جلال الفرماوى</p>
-        <p><strong>مسؤول إداري:</strong> الأستاذة ولاء زغلول</p>
-      </div>
-    </section>
-
   </main>
 
   <nav class="bottom-nav">
-    <button class="active" onclick="openTab('magazine', this)"><span class="icon">📖</span>المجلة</button>
-    <button onclick="openTab('ratings', this)"><span class="icon">⭐</span>التقييم</button>
-    <button onclick="openTab('submit', this)"><span class="icon">✍️</span>أرسل مقالك</button>
-    <button onclick="openTab('fair', this)"><span class="icon">📚</span>معرض 2027</button>
-    <button onclick="openTab('about', this)"><span class="icon">ℹ️</span>عن ترياق</button>
+    <button type="button" data-tab="tab-magazine" class="active">المجلة</button>
+    <button type="button" data-tab="tab-rating">التقييم</button>
+    <button type="button" data-tab="tab-submit">أرسل مقالك</button>
+    <button type="button" data-tab="tab-expo">معرض 2027</button>
+    <button type="button" data-tab="tab-about">عن ترياق</button>
   </nav>
 
   <script>
-    function openTab(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.bottom-nav button').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-      window.scrollTo(0, 0);
-    }
-
-    document.querySelectorAll('.stars').forEach(starGroup => {
-      const articleId = starGroup.dataset.article;
-      const msgEl = document.getElementById('msg-' + articleId);
-      const stars = starGroup.querySelectorAll('.star');
-
-      stars.forEach(star => {
-        star.addEventListener('click', () => {
-          const val = parseInt(star.dataset.value, 10);
-          stars.forEach(s => {
-            s.classList.toggle('selected', parseInt(s.dataset.value, 10) <= val);
-          });
-          localStorage.setItem('rate-' + articleId, val);
-          msgEl.textContent = `شكراً لتقييمك! اخترت ${val} من 5 نجوم. اضغط الزر بالأسفل لإرسال التقييم رسمياً.`;
-        });
-      });
-
-      const saved = localStorage.getItem('rate-' + articleId);
-      if (saved) {
-        stars.forEach(s => s.classList.toggle('selected', parseInt(s.dataset.value, 10) <= parseInt(saved, 10)));
-        msgEl.textContent = `تقييمك المحفوظ: ${saved} من 5 نجوم.`;
-      }
-    });
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
-    }
-  </script>
-</body>
-</html>
-<script>
-  const TERYAQ_LINKS = {
-    facebookGroup: 'https://www.facebook.com/share/g/1BaSrW9vzA/',
-    ratingForm: 'https://docs.google.com/forms/d/e/REPLACE_WITH_RATING_FORM_ID/viewform',
-    submissionForm: 'https://docs.google.com/forms/d/e/REPLACE_WITH_SUBMISSION_FORM_ID/viewform',
-    expo2027Form: 'https://docs.google.com/forms/d/e/REPLACE_WITH_EXPO_2027_FORM_ID/viewform'
-  };
-
-  const TERYAQ_FEATURED_POSTS = [
-    { id: 54, title: 'مقال 54', author: 'ترياق', url: 'https://www.facebook.com/share/p/1a4BNDjFcs/' },
-    { id: 55, title: 'مقال 55', author: 'ترياق', url: 'https://www.facebook.com/share/p/19vypNLMg9/' },
-    { id: 56, title: 'مقال 56', author: 'ترياق', url: 'https://www.facebook.com/share/p/19m7NNtVUm/' },
-    { id: 57, title: 'مقال 57', author: 'ترياق', url: 'https://www.facebook.com/share/p/1LCiUofk2T/' },
-    { id: 58, title: 'مقال 58', author: 'ترياق', url: 'https://www.facebook.com/share/p/1CYrAn3n7G/' }
-  ];
-
-  const TERYAQ_ARCHIVE_POSTS = [
-    'https://www.facebook.com/share/p/1eipgLQUye/',
-    'https://www.facebook.com/share/p/1A5DjJy8ke/',
-    'https://www.facebook.com/share/p/1Eh2KTsSNY/',
-    'https://www.facebook.com/share/p/1Mg6Y22pVw/',
-    'https://www.facebook.com/share/p/1EdPXZxPT6/',
-    'https://www.facebook.com/share/p/1JcQf3YY3X/',
-    'https://www.facebook.com/share/p/1FZU2b8kum/',
-    'https://www.facebook.com/share/p/1CZR49dK2X/',
-    'https://www.facebook.com/share/p/1FuT7UJiyU/',
-    'https://www.facebook.com/share/p/18a2RdzmaU/',
-    'https://www.facebook.com/share/p/1eH57h2ttu/',
-    'https://www.facebook.com/share/p/1AF4chCxdW/',
-    'https://www.facebook.com/share/p/1Jo6og92JB/',
-    'https://www.facebook.com/share/p/1E8agM6sRV/',
-    'https://www.facebook.com/share/p/1KiQ4M4Qgv/',
-    'https://www.facebook.com/share/p/1DonFoyUB1/',
-    'https://www.facebook.com/share/p/1GSLCjG6oU/',
-    'https://www.facebook.com/share/p/1FqnFUS8Du/',
-    'https://www.facebook.com/share/p/1EXUvewdXe/',
-    'https://www.facebook.com/share/p/1EYcSUinfT/',
-    'https://www.facebook.com/share/p/18NY6M96ay/',
-    'https://www.facebook.com/share/p/1G2aQ9BVfq/',
-    'https://www.facebook.com/share/p/1JhphhYXtK/',
-    'https://www.facebook.com/share/p/1a5mmJkrbi/',
-    'https://www.facebook.com/share/p/1cxnZDHyrB/',
-    'https://www.facebook.com/share/p/1Ew48eXqQY/',
-    'https://www.facebook.com/share/p/1DtfdXyW5R/',
-    'https://www.facebook.com/share/p/1JoH47EzaY/',
-    'https://www.facebook.com/share/p/1EF2PrRnPh/',
-    'https://www.facebook.com/share/p/1EPijtn2qE/',
-    'https://www.facebook.com/share/p/14w7kVHn5oz/',
-    'https://www.facebook.com/share/p/1Cqj441RQ3/',
-    'https://www.facebook.com/share/p/1CizBXdmXM/',
-    'https://www.facebook.com/share/p/1N9EVsJgMS/',
-    'https://www.facebook.com/share/p/18zMiSLyea/',
-    'https://www.facebook.com/share/p/1Fof8E5CtL/',
-    'https://www.facebook.com/share/p/1GKVW56wn2/',
-    'https://www.facebook.com/share/p/1AFkiTihzL/',
-    'https://www.facebook.com/share/p/1CYhMHLVgU/',
-    'https://www.facebook.com/share/p/198FYtchHi/',
-    'https://www.facebook.com/share/p/1JZKjKXsFz/',
-    'https://www.facebook.com/share/p/1JmjztozwY/',
-    'https://www.facebook.com/share/p/19stAZNPiy/',
-    'https://www.facebook.com/share/p/1DkX4JaV7M/',
-    'https://www.facebook.com/share/p/1AF5oZ6vTn/',
-    'https://www.facebook.com/share/p/1DesAgiMeq/',
-    'https://www.facebook.com/share/p/19sZxECEUE/',
-    'https://www.facebook.com/share/p/1FmAAQVyNd/',
-    'https://www.facebook.com/share/p/19zRtZhe8N/',
-    'https://www.facebook.com/share/p/1A7HdM83fW/',
-    'https://www.facebook.com/share/p/1ELKmWTUBt/',
-    'https://www.facebook.com/share/p/1H89LhQ4Af/',
-    'https://www.facebook.com/share/p/16Si1jFoi1y/'
-  ];
-
-  function renderTeryaqPosts() {
-    const container = document.getElementById('teryaq-featured-list');
-    if (container) {
-      container.innerHTML = TERYAQ_FEATURED_POSTS.map((post) => `
-        <article class="teryaq-card">
-          <span class="teryaq-badge">مقال أسبوعي #${post.id}</span>
-          <h3>${post.title}</h3>
-          <p>بقلم: ${post.author}</p>
-          <a href="${post.url}" target="_blank" rel="noopener noreferrer">قراءة المنشور على فيسبوك</a>
-        </article>
-      `).join('');
-    }
-
-    const archiveBox = document.getElementById('teryaq-archive-list');
-    if (archiveBox) {
-      archiveBox.innerHTML = TERYAQ_ARCHIVE_POSTS.map((url, idx) =>
-        `<a href="${url}" target="_blank" rel="noopener noreferrer">منشور #${idx + 1}</a>`
-      ).join(' • ');
-    }
-
-    const groupLink = document.getElementById('teryaq-group-link');
-    if (groupLink) groupLink.href = TERYAQ_LINKS.facebookGroup;
-
-    const map = {
-      'teryaq-rating-link': TERYAQ_LINKS.ratingForm,
-      'teryaq-submit-link': TERYAQ_LINKS.submissionForm,
-      'teryaq-expo-link': TERYAQ_LINKS.expo2027Form
+    const TERYAQ_LINKS = {
+      group: 'REPLACE_WITH_GROUP_URL',
+      rating: 'REPLACE_WITH_RATING_FORM_URL',
+      submit: 'REPLACE_WITH_SUBMIT_FORM_URL',
+      expo: 'REPLACE_WITH_EXPO_FORM_URL'
     };
-    Object.entries(map).forEach(([id, href]) => {
-      const el = document.getElementById(id);
-      if (el) el.href = href;
-    });
-  <section id="teryaq-dynamic-hub" style="max-width:720px;margin:16px auto;padding:0 12px;">
-  <div class="card">
-    <h2>مقالات العدد الأول (54–58)</h2>
-    <div id="teryaq-featured-list"></div>
-  </div>
 
-  <div class="card">
-    <h2>أرشيف المنشورات (53 منشور)</h2>
-    <div id="teryaq-archive-list"></div>
-  </div>
-
-  <div class="card">
-    <h2>روابط المجتمع والنماذج</h2>
-    <p>
-      <a id="teryaq-group-link" class="btn" target="_blank" rel="noopener noreferrer">مجموعة ترياق على فيسبوك</a>
-      <a id="teryaq-rating-link" class="btn" target="_blank" rel="noopener noreferrer">تقييم العدد</a>
-      <a id="teryaq-submit-link" class="btn" target="_blank" rel="noopener noreferrer">إرسال مقال</a>
-      <a id="teryaq-expo-link" class="btn" target="_blank" rel="noopener noreferrer">معرض 2027</a>
-    </p>
-  </div>
-</section>
-
-<script>
-  const TERYAQ_LINKS = {
-    facebookGroup: 'https://www.facebook.com/share/g/1BaSrW9vzA/',
-    ratingForm: 'https://docs.google.com/forms/d/e/REPLACE_WITH_RATING_FORM_ID/viewform',
-    submissionForm: 'https://docs.google.com/forms/d/e/REPLACE_WITH_SUBMISSION_FORM_ID/viewform',
-    expo2027Form: 'https://docs.google.com/forms/d/e/REPLACE_WITH_EXPO_2027_FORM_ID/viewform'
-  };
-
-  const TERYAQ_FEATURED_POSTS = [
-    { id: 54, title: 'مقال 54', author: 'ترياق', url: 'https://www.facebook.com/share/p/1a4BNDjFcs/' },
-    { id: 55, title: 'مقال 55', author: 'ترياق', url: 'https://www.facebook.com/share/p/19vypNLMg9/' },
-    { id: 56, title: 'مقال 56', author: 'ترياق', url: 'https://www.facebook.com/share/p/19m7NNtVUm/' },
-    { id: 57, title: 'مقال 57', author: 'ترياق', url: 'https://www.facebook.com/share/p/1LCiUofk2T/' },
-    { id: 58, title: 'مقال 58', author: 'ترياق', url: 'https://www.facebook.com/share/p/1CYrAn3n7G/' }
-  ];
-
-  const TERYAQ_ARCHIVE_POSTS = [
-    'https://www.facebook.com/share/p/1eipgLQUye/',
-    'https://www.facebook.com/share/p/1A5DjJy8ke/',
-    'https://www.facebook.com/share/p/1Eh2KTsSNY/',
-    'https://www.facebook.com/share/p/1Mg6Y22pVw/',
-    'https://www.facebook.com/share/p/1EdPXZxPT6/',
-    'https://www.facebook.com/share/p/1JcQf3YY3X/',
-    'https://www.facebook.com/share/p/1FZU2b8kum/',
-    'https://www.facebook.com/share/p/1CZR49dK2X/',
-    'https://www.facebook.com/share/p/1FuT7UJiyU/',
-    'https://www.facebook.com/share/p/18a2RdzmaU/',
-    'https://www.facebook.com/share/p/1eH57h2ttu/',
-    'https://www.facebook.com/share/p/1AF4chCxdW/',
-    'https://www.facebook.com/share/p/1Jo6og92JB/',
-    'https://www.facebook.com/share/p/1E8agM6sRV/',
-    'https://www.facebook.com/share/p/1KiQ4M4Qgv/',
-    'https://www.facebook.com/share/p/1DonFoyUB1/',
-    'https://www.facebook.com/share/p/1GSLCjG6oU/',
-    'https://www.facebook.com/share/p/1FqnFUS8Du/',
-    'https://www.facebook.com/share/p/1EXUvewdXe/',
-    'https://www.facebook.com/share/p/1EYcSUinfT/',
-    'https://www.facebook.com/share/p/18NY6M96ay/',
-    'https://www.facebook.com/share/p/1G2aQ9BVfq/',
-    'https://www.facebook.com/share/p/1JhphhYXtK/',
-    'https://www.facebook.com/share/p/1a5mmJkrbi/',
-    'https://www.facebook.com/share/p/1cxnZDHyrB/',
-    'https://www.facebook.com/share/p/1Ew48eXqQY/',
-    'https://www.facebook.com/share/p/1DtfdXyW5R/',
-    'https://www.facebook.com/share/p/1JoH47EzaY/',
-    'https://www.facebook.com/share/p/1EF2PrRnPh/',
-    'https://www.facebook.com/share/p/1EPijtn2qE/',
-    'https://www.facebook.com/share/p/14w7kVHn5oz/',
-    'https://www.facebook.com/share/p/1Cqj441RQ3/',
-    'https://www.facebook.com/share/p/1CizBXdmXM/',
-    'https://www.facebook.com/share/p/1N9EVsJgMS/',
-    'https://www.facebook.com/share/p/18zMiSLyea/',
-    'https://www.facebook.com/share/p/1Fof8E5CtL/',
-    'https://www.facebook.com/share/p/1GKVW56wn2/',
-    'https://www.facebook.com/share/p/1AFkiTihzL/',
-    'https://www.facebook.com/share/p/1CYhMHLVgU/',
-    'https://www.facebook.com/share/p/198FYtchHi/',
-    'https://www.facebook.com/share/p/1JZKjKXsFz/',
-    'https://www.facebook.com/share/p/1JmjztozwY/',
-    'https://www.facebook.com/share/p/19stAZNPiy/',
-    'https://www.facebook.com/share/p/1DkX4JaV7M/',
-    'https://www.facebook.com/share/p/1AF5oZ6vTn/',
-    'https://www.facebook.com/share/p/1DesAgiMeq/',
-    'https://www.facebook.com/share/p/19sZxECEUE/',
-    'https://www.facebook.com/share/p/1FmAAQVyNd/',
-    'https://www.facebook.com/share/p/19zRtZhe8N/',
-    'https://www.facebook.com/share/p/1A7HdM83fW/',
-    'https://www.facebook.com/share/p/1ELKmWTUBt/',
-    'https://www.facebook.com/share/p/1H89LhQ4Af/',
-    'https://www.facebook.com/share/p/16Si1jFoi1y/'
-  ];
-
-  function renderTeryaqPosts() {
-    const container = document.getElementById('teryaq-featured-list');
-    if (container) {
-      container.innerHTML = TERYAQ_FEATURED_POSTS.map((post) => `
-        <article class="card" style="margin-top:10px;">
-          <span class="badge">مقال أسبوعي #${post.id}</span>
-          <h3>${post.title}</h3>
-          <p>بقلم: ${post.author}</p>
-          <a class="btn" href="${post.url}" target="_blank" rel="noopener noreferrer">قراءة المنشور على فيسبوك</a>
-        </article>
-      `).join('');
-    }
-
-    const archiveBox = document.getElementById('teryaq-archive-list');
-    if (archiveBox) {
-      archiveBox.innerHTML = TERYAQ_ARCHIVE_POSTS.map((url, idx) =>
-        `<a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:4px 6px;">منشور #${idx + 1}</a>`
-      ).join('');
-    }
-
-    const map = {
-      'teryaq-group-link': TERYAQ_LINKS.facebookGroup,
-      'teryaq-rating-link': TERYAQ_LINKS.ratingForm,
-      'teryaq-submit-link': TERYAQ_LINKS.submissionForm,
-      'teryaq-expo-link': TERYAQ_LINKS.expo2027Form
-    };
-    Object.entries(map).forEach(([id, href]) => {
-      const el = document.getElementById(id);
-      if (el) el.href = href;
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderTeryaqPosts);
-  } else {
-    renderTeryaqPosts();
-  }
-</script>
-
+    const TERYAQ_FEATURED_POSTS = [
+      { id: 54, title: 'مقال العدد الأول — 54', author: 'ترياق', url: '#post-54' },
+      { id
