@@ -1,4 +1,5 @@
-const CACHE_NAME = 'teryaq-v2';
+const CACHE_NAME = 'teryaq-v3';
+
 const ASSETS = [
   './',
   './index.html',
