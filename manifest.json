@@ -1,1 +1,14 @@
+{
+  "name": "ترياق | TERYAQ",
+  "short_name": "ترياق",
+  "description": "تطبيق مجلة ومبادرة ترياق الثقافية والأدبية",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F8F4EC",
+  "theme_color": "#0A1D37",
+  "icons": []
+}
 
